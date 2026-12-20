@@ -1,9 +1,10 @@
-from fastapi import status, APIRouter
+from fastapi import Depends, status, APIRouter
 from schemas.post import PostIn, Foo, PostUpdateIn
 from views.post import PostOut
+from security import login_required
 from services.post import PostService
 
-router = APIRouter(prefix="/posts")
+router = APIRouter(prefix="/posts", dependencies=[Depends(login_required)], tags=["posts"])
 service = PostService()
 
 # fake_db = [
